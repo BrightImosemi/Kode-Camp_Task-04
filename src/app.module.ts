@@ -1,7 +1,20 @@
 import { Module } from '@nestjs/common';
-import { TodosModule } from './todos/todos.module';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { ProductModule } from './products/products.module';
 
 @Module({
-  imports: [TodosModule],
+  imports: [
+    TypeOrmModule.forRoot({
+      type: 'postgres',
+      host: 'localhost',
+      port: 5432,
+      username: 'postgres',
+      password: 'Justification',
+      database: 'products_db',
+      autoLoadEntities: true,
+      synchronize: true,
+    }),
+    ProductModule,
+  ],
 })
 export class AppModule {}
